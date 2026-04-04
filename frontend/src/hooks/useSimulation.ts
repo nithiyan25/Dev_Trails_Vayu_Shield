@@ -32,7 +32,9 @@ export function useSimulationWebSocket() {
 
   useEffect(() => {
     const connect = () => {
-      const socket = new WebSocket("ws://localhost:3001");
+      const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:3001";
+      const wsUrl = baseUrl.replace(/^http/, "ws");
+      const socket = new WebSocket(wsUrl);
       ws.current = socket;
 
       socket.onopen = () => { setConnected(true); };
